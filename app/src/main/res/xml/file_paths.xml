@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Foto temporária da comanda (câmera em resolução cheia) -->
+    <cache-path name="camera_cache" path="camera/" />
+    <files-path name="camera_files" path="camera/" />
+    <external-files-path name="camera_ext" path="Pictures/" />
+</paths>

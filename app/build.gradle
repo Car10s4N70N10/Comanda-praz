@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.comandaprazo.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.comandaprazo.app'
+        minSdk 26
+        targetSdk 34
+        versionCode 4
+        versionName '4.0'
+    }
+
+    // Assinatura fixa do projeto (v3 em diante): a mesma chave em todas as versões,
+    // para atualizar o app sem precisar desinstalar. A chave fica em keystore/ na raiz do projeto.
+    signingConfigs {
+        padrao {
+            storeFile rootProject.file('keystore/comanda-prazo.keystore')
+            storePassword 'comandaprazo'
+            keyAlias 'comandaprazo'
+            keyPassword 'comandaprazo'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.padrao
+        }
+        release {
+            signingConfig signingConfigs.padrao
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.9.24'
+    // FileProvider (foto da câmera em resolução cheia) — v4
+    implementation 'androidx.core:core:1.13.1'
+    // OCR 100% offline: ML Kit Text Recognition com modelo EMBARCADO (bundled) — v4
+    implementation 'com.google.mlkit:text-recognition:16.0.1'
+
+    testImplementation 'junit:junit:4.13.2'
+}
