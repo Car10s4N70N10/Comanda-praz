@@ -11,8 +11,8 @@ android {
         applicationId 'com.comandaprazo.app'
         minSdk 26
         targetSdk 34
-        versionCode 4
-        versionName '4.0'
+        versionCode 5
+        versionName '4.1'
     }
 
     // Assinatura fixa do projeto (v3 em diante): a mesma chave em todas as versões,
@@ -20,9 +20,9 @@ android {
     signingConfigs {
         padrao {
             storeFile rootProject.file('keystore/comanda-prazo.keystore')
-            storePassword 'comandaprazo'
+            storePassword System.getenv('KEYSTORE_PASSWORD') ?: ''
             keyAlias 'comandaprazo'
-            keyPassword 'comandaprazo'
+            keyPassword System.getenv('KEYSTORE_PASSWORD') ?: ''
         }
     }
 

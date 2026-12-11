@@ -59,6 +59,10 @@ class MainActivity : Activity() {
             startActivity(Intent(this, SobreActivity::class.java))
         }
 
+        // CR Ads oficial (v4.1): banner no rodapé, faixa própria abaixo do
+        // cartão do site; sem internet/sem anúncio ele fica escondido.
+        CrAds.iniciar(this)
+
         edtBusca.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) { atualizarLista() }
             override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}

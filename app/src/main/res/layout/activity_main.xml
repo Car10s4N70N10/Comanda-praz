@@ -156,9 +156,78 @@
         android:background="?android:attr/selectableItemBackgroundBorderless"
         android:gravity="center"
         android:paddingTop="4dp"
-        android:paddingBottom="12dp"
+        android:paddingBottom="8dp"
         android:text="Sobre • C.R Software"
         android:textColor="@color/cinza"
         android:textSize="14sp"
         android:textStyle="bold" />
+
+    <!-- CR Ads oficial (v4.1): faixa própria e fixa no rodapé, abaixo do
+         cartão do site (cardSite, que continua no fluxo acima) e dos links.
+         A lista de clientes (layout_weight=1) encolhe quando o banner
+         aparece — nada fica coberto. Começa GONE: sem internet ou sem
+         anúncio ativo, some sem deixar buraco (CrAds.kt). -->
+    <LinearLayout
+        android:id="@+id/bannerCrAds"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_cr_ads"
+        android:clickable="true"
+        android:contentDescription="Publicidade CR Ads"
+        android:focusable="true"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="12dp"
+        android:paddingTop="8dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="8dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/imgCrAds"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginRight="10dp"
+            android:contentDescription="Imagem do anúncio"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="PUBLICIDADE · CR ADS"
+                android:textColor="#64748B"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtCrAdsTitulo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#0F172A"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtCrAdsTexto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textColor="#2563EB"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
 </LinearLayout>
